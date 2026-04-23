@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:replace="layout/fragments :: header(${title})"></div>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Author</th>
+        <th>Price</th>
+    </tr>
+
+    <tr th:each="b : ${books}"
+        th:classappend="${b.price >= 300000} ? 'highlight'">
+        <td th:text="${b.id}"></td>
+        <td>
+            <a th:href="@{/books/{id}(id=${b.id})}" th:text="${b.name}"></a>
+        </td>
+        <td th:text="${b.author}"></td>
+        <td th:text="${b.price}"></td>
+    </tr>
+</table>
+
+<style>
+    .highlight {
+        color: red;
+        font-weight: bold;
+    }
+</style>
+
+<div th:replace="layout/fragments :: footer"></div>
+
+</body>
+</html>

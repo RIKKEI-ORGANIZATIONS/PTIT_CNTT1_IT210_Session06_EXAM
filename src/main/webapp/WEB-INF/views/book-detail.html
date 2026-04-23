@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:replace="layout/fragments :: header(${title})"></div>
+
+<p>ID: <span th:text="${book.id}"></span></p>
+<p>Name: <span th:text="${book.name}"></span></p>
+<p>Author: <span th:text="${book.author}"></span></p>
+<p>Price: <span th:text="${book.price}"></span></p>
+
+<a th:href="@{/books}">Quay lại</a>
+
+<div th:replace="layout/fragments :: footer"></div>
+
+</body>
+</html>
